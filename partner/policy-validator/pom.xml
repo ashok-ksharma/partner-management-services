@@ -30,7 +30,12 @@
         <dependency>
             <groupId>io.mosip.kernel</groupId>
             <artifactId>kernel-core</artifactId>
-            <version>${kernel.version}</version>
+        </dependency>
+        <!-- Declared explicitly, as in the other PMS modules: kernel-core does not bring it. -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
     <build>

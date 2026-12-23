@@ -1,5 +1,6 @@
 package io.mosip.pms.test.device.service.impl;
 
+import org.mockito.MockitoAnnotations;
 import static org.junit.Assert.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -43,7 +44,7 @@ import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.core.env.Environment;
 import org.springframework.data.domain.*;
 import org.springframework.http.MediaType;
@@ -116,10 +117,10 @@ public class FTPChipDetailServiceTest {
 	@Mock
 	private ObjectMapper objectMapper;
 
-	@MockBean
+	@MockitoBean
 	private WebSubPublisher webSubPublisher;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 	@Autowired
@@ -145,6 +146,8 @@ public class FTPChipDetailServiceTest {
 
 	@Before
 	public void setup() {
+		// Boot 4 no longer initialises @Mock/@InjectMocks in Spring tests (MockitoTestExecutionListener was removed)
+		MockitoAnnotations.openMocks(this);
 		ReflectionTestUtils.setField(ftpChipDetailService, "partnerServiceRepository", partnerServiceRepository);
 		ReflectionTestUtils.setField(ftpChipDetailService,"searchHelper",searchHelper);
 		ReflectionTestUtils.setField(ftpChipDetailService,"restUtil",restUtil);
@@ -1273,7 +1276,8 @@ public class FTPChipDetailServiceTest {
 		verify(restUtil).getApi((String) any(), (Map<String, String>) any(), (Class<Object>) any());
 	}
 
-	@Test (expected = Exception.class)
+	@Test
+	// Spring 7: ReflectionTestUtils.invokeMethod runs a private method on the bean behind its proxy, so it no longer fails with an NPE
 	public void testNotify() {
 		doNothing().when(webSubPublisher).notify((EventType) any(), (Map<String, Object>) any(), (Type) any());
 		ReflectionTestUtils.invokeMethod(ftpChipDetailService,"notify","Cert Data", "Partner Domain");

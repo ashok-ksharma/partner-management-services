@@ -46,7 +46,7 @@ partner-management-services/       # git repo root (this AGENTS.md)
 
 - **Language / runtime**: Java, JDK 21.0.3 (`maven.compiler.source/target` = 21)
 - **Build tool**: Maven, version 3.9.6 (multi-module reactor rooted at `partner/pom.xml`, parent artifact `io.mosip.pms:pms-parent`)
-- **Framework**: Spring Boot 3.x
+- **Framework**: Spring Boot 4.x
 - **Persistence**: Hibernate/JPA against PostgreSQL (dialect must be set to `org.hibernate.dialect.PostgreSQLDialect`, not a version-suffixed dialect — see README)
 - **Test frameworks**: JUnit (unit tests under each module's `src/test/java`), TestNG (functional API tests in `api-test`)
 - **Coverage**: JaCoCo (`jacoco-maven-plugin`), reported to SonarCloud (`mosip_partner-management-services` project)
@@ -88,7 +88,7 @@ PMS services do not ship application secrets/config in this repo. Runtime config
 - `partner-management-default.properties`
 - `application-default.properties`
 
-Local overrides live in each service's `src/main/resources/application-dev.properties` and `bootstrap.properties`. Feature flags that gate behavior by Key Manager version (`mosip.pms.ca.signed.partner.certificate.available`, `mosip.pms.oidc.client.available`, `mosip.pms.root.and.intermediate.certificates.available`) are documented in the README — do not assume all three are always `true` in a given deployment.
+Local overrides live in each service's `src/main/resources/application-dev.properties` and `application.properties`. Feature flags that gate behavior by Key Manager version (`mosip.pms.ca.signed.partner.certificate.available`, `mosip.pms.oidc.client.available`, `mosip.pms.root.and.intermediate.certificates.available`) are documented in the README — do not assume all three are always `true` in a given deployment.
 
 ## Project Structure Notes
 
@@ -107,7 +107,7 @@ Local overrides live in each service's `src/main/resources/application-dev.prope
 
 - Follow the existing commit/PR conventions visible in the repository's git history (conventional-style prefixes such as `fix:`, `feat:` are common).
 - Keep changes scoped to one service/module where possible; PMS's two services are independently deployable and independently versioned.
-- Do not commit generated files (`_rendered/`, `Chart.lock`, build `target/` directories) or real credentials in any local override file (`application-dev.properties`, `bootstrap.properties`, or equivalents).
+- Do not commit generated files (`_rendered/`, `Chart.lock`, build `target/` directories) or real credentials in any local override file (`application-dev.properties`, `application.properties`, or equivalents).
 - License: this project is licensed under MPL 2.0 (`LICENSE`); do not introduce dependencies incompatible with that license without flagging it.
 
 ## Repository-Specific Considerations

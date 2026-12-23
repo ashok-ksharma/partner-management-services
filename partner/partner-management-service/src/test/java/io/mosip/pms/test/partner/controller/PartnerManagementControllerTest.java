@@ -1,5 +1,6 @@
 package io.mosip.pms.test.partner.controller;
 
+import org.mockito.MockitoAnnotations;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -42,9 +43,9 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -80,7 +81,7 @@ public class PartnerManagementControllerTest {
 	@Autowired
 	private MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	PartnerManagerService partnerManagementService;
 
 
@@ -112,14 +113,16 @@ public class PartnerManagementControllerTest {
 	@Qualifier("selfTokenRestTemplate")
 	private RestTemplate restTemplate;
 	
-	@MockBean
+	@MockitoBean
 	private AuditUtil audit;
 
-	@MockBean
+	@MockitoBean
 	RequestValidator requestValidator;
 	
 	@Before
 	public void setUp() {
+		// Boot 4 no longer initialises @Mock/@InjectMocks in Spring tests (MockitoTestExecutionListener was removed)
+		MockitoAnnotations.openMocks(this);
 		Mockito.doNothing().when(audit).setAuditRequestDto(Mockito.any(PartnerManageEnum.class));
 	}
 

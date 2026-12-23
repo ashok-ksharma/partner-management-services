@@ -44,7 +44,7 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.core.env.Environment;
 import org.springframework.data.domain.*;
 import org.springframework.http.MediaType;
@@ -83,30 +83,30 @@ public class ClientManagementServiceImplTest {
 	@Mock
 	private Environment environment;
 
-	@MockBean
+	@MockitoBean
 	PartnerRepository partnerRepository;
 
-	@MockBean
+	@MockitoBean
 	ClientDetailRepository clientDetailRepository;
 
-	@MockBean
+	@MockitoBean
 	AuthPolicyRepository authPolicyRepository;
 
-	@MockBean
+	@MockitoBean
 	ClientSummaryRepository clientSummaryRepository;
 
-	@MockBean
+	@MockitoBean
 	PartnerPolicyRequestRepository partnerPolicyRequestRepository;
 
-	@MockBean
+	@MockitoBean
 	private RestUtil restUtil;
 	
-	@MockBean
+	@MockitoBean
 	private AuditUtil auditUtil;
 
 	private ObjectMapper objectMapper;
 
-	@MockBean
+	@MockitoBean
 	private WebSubPublisher webSubPublisher;
 
 	@Mock
@@ -115,13 +115,13 @@ public class ClientManagementServiceImplTest {
 	@Mock
 	SecurityContext securityContext;
 
-	@MockBean
+	@MockitoBean
 	PartnerServiceRepository partnerServiceRepository;
 
-	@MockBean
+	@MockitoBean
 	PolicyGroupRepository policyGroupRepository;
 
-	@MockBean
+	@MockitoBean
 	private AuthenticationContextRefUtil authenticationContextClassRefUtil;
 
 	Map<String, Object> public_key;

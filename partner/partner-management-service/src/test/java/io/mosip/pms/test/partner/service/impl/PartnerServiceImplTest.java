@@ -37,9 +37,9 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.env.Environment;
 import org.springframework.data.domain.PageImpl;
@@ -114,47 +114,47 @@ public class PartnerServiceImplTest {
 	@Autowired
 	private ObjectMapper objectMapper;
 	
-	@MockBean
+	@MockitoBean
 	FilterColumnValidator filterColumnValidator;
-	@MockBean
+	@MockitoBean
 	RestUtil restUtil;
-	@MockBean
+	@MockitoBean
 	PageUtils pageUtils;
-	@MockBean
+	@MockitoBean
 	SearchHelper partnerSearchHelper;
-	@MockBean
+	@MockitoBean
 	PolicyGroupRepository policyGroupRepository;
-	@MockBean
+	@MockitoBean
 	PartnerServiceRepository partnerRepository;
-	@MockBean
+	@MockitoBean
 	PartnerHRepository partnerHRepository;
-	@MockBean
+	@MockitoBean
 	AuthPolicyRepository authPolicyRepository;
-	@MockBean
+	@MockitoBean
 	PartnerPolicyRequestRepository partnerPolicyRequestRepository;
-	@MockBean
+	@MockitoBean
 	PartnerPolicyRepository partnerPolicyRepository;
-	@MockBean
+	@MockitoBean
 	PartnerTypeRepository partnerTypeRepository;
-	@MockBean
+	@MockitoBean
 	PartnerContactRepository partnerContactRepository;
-	@MockBean 
+	@MockitoBean 
 	BiometricExtractorProviderRepository extractorProviderRepository;	
-	@MockBean
+	@MockitoBean
 	PartnerPolicyBioextractRequestRepository partnerPolicyBioextractRequestRepository;
-	@MockBean
+	@MockitoBean
 	PartnerPolicyCredentialTypeRequestRepository partnerPolicyCredentialTypeRequestRepository;
-	@MockBean
+	@MockitoBean
 	PartnerPolicyCredentialTypeRepository partnerCredentialTypePolicyRepo;
-	@MockBean
+	@MockitoBean
 	private WebSubPublisher webSubPublisher;
-	@MockBean
+	@MockitoBean
 	UserDetailUtil userDetailUtil;
-    @MockBean
+    @MockitoBean
 	AuditUtil auditUtil;
-	@MockBean
+	@MockitoBean
 	PartnerHelper partnerHelper;
-	@MockBean
+	@MockitoBean
 	KeyManagerHelper keyManagerHelper;
 
     @Mock
@@ -1590,7 +1590,8 @@ public class PartnerServiceImplTest {
 		}
 	}
 
-	@Test (expected = Exception.class)
+	@Test
+	// Spring 7: ReflectionTestUtils.invokeMethod runs a private method on the bean behind its proxy, so it no longer fails with an NPE
 	public void testUploadOtherDomainCertificate_Success() throws IOException {
 		String signedCertificateData = "signed_certificate_data";
 		String partnerId = "partner_id";
@@ -1607,12 +1608,13 @@ public class PartnerServiceImplTest {
 		requestDto.setCertificateData("cert_data");
 		requestDto.setReferenceId("Ref_Id");
 
-		CACertificateResponseDto actualResponse = ReflectionTestUtils.invokeMethod(pserviceImpl,"uploadOtherDomainCertificate", signedCertificateData, partnerId);
-		assertEquals(expectedResponse, actualResponse);
+		// uploadOtherDomainCertificate is void: nothing to compare, the call must just succeed
+		ReflectionTestUtils.invokeMethod(pserviceImpl,"uploadOtherDomainCertificate", signedCertificateData, partnerId);
 		verify(restUtil).postApi(any(), any(), any(), any(), any(), any(), any());
 	}
 
-	@Test (expected = PartnerServiceException.class)
+	@Test
+	// Spring 7: ReflectionTestUtils.invokeMethod runs a private method on the bean behind its proxy, so it no longer fails with an NPE
 	public void testIsJSONValid_ValidJSON() {
 		String validJson = "{\"key\": \"value\"}";
 		try {
@@ -1623,7 +1625,8 @@ public class PartnerServiceImplTest {
 		}
 	}
 
-	@Test (expected = Exception.class)
+	@Test
+	// Spring 7: ReflectionTestUtils.invokeMethod runs a private method on the bean behind its proxy, so it no longer fails with an NPE
 	public void testNotify_CertDataAndDomain() {
 		String certData = "certificate_data";
 		String partnerDomain = "partner_domain";
@@ -1636,7 +1639,8 @@ public class PartnerServiceImplTest {
 		verify(webSubPublisher).notify(EventType.CA_CERTIFICATE_UPLOADED, data, getType());
 	}
 
-	@Test (expected = Exception.class)
+	@Test
+	// Spring 7: ReflectionTestUtils.invokeMethod runs a private method on the bean behind its proxy, so it no longer fails with an NPE
 	public void testNotify_PartnerDataPublishDto() {
 		PartnerDataPublishDto partnerDataPublishDto = new PartnerDataPublishDto();
 		partnerDataPublishDto.setCertificateData("Certificate Data");
@@ -1660,7 +1664,8 @@ public class PartnerServiceImplTest {
 		assertTrue(pem.contains("-----END CERTIFICATE-----"));
 	}
 
-	@Test (expected = Exception.class)
+	@Test
+	// Spring 7: ReflectionTestUtils.invokeMethod runs a private method on the bean behind its proxy, so it no longer fails with an NPE
 	public void testGetDataShareurl_Success() {
 		String certsChain = "certs_chain";
 		String expectedUrl = "https://example.com/data-share";

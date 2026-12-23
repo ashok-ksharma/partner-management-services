@@ -526,7 +526,7 @@ public class PartnerHelper {
             Map<String, String> pathSegments = Map.of("username", partnerId);
 
             String apiUrl = UriComponentsBuilder
-                    .fromHttpUrl(Objects.requireNonNull(environment.getProperty("mosip.iam.admin-url")))
+                    .fromUriString(Objects.requireNonNull(environment.getProperty("mosip.iam.admin-url")))
                     .path(Objects.requireNonNull(environment.getProperty("mosip.iam.users-extn-url")))
                     .queryParam("username", "{username}")
                     .build()

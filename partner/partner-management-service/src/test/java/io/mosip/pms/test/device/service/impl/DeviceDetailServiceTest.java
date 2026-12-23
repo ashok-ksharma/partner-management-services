@@ -1,5 +1,6 @@
 package io.mosip.pms.test.device.service.impl;
 
+import org.mockito.MockitoAnnotations;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.mosip.kernel.core.http.RequestWrapper;
 import io.mosip.kernel.openid.bridge.model.AuthUserDetails;
@@ -143,6 +144,8 @@ public class DeviceDetailServiceTest {
 
 	@Before
 	public void setup() {
+		// Boot 4 no longer initialises @Mock/@InjectMocks in Spring tests (MockitoTestExecutionListener was removed)
+		MockitoAnnotations.openMocks(this);
 		ReflectionTestUtils.setField(deviceDetaillService, "filterColumnValidator", filterColumnValidator);
 		ReflectionTestUtils.setField(deviceDetaillService, "searchHelper", searchHelper);
 		ReflectionTestUtils.setField(deviceDetaillService, "pageUtils", pageUtils);

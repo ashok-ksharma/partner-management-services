@@ -10,7 +10,7 @@
 
 - **Artifact**: `partner-management-service` (part of `io.mosip.pms:pms-parent` reactor, version `1.2.1-SNAPSHOT`)
 - **Main class**: `io.mosip.pms.service.PartnerManagementService`
-- **Port**: `9109` — **context path**: `/v1/partnermanager` (`bootstrap.properties`)
+- **Port**: `9109` — **context path**: `/v1/partnermanager` (`application.properties`)
 - **Application name**: `partner-management` (shared with `policy-management-service` for config server lookup)
 
 Package layout under `io.mosip.pms`:
@@ -28,7 +28,7 @@ user/controller, service  # user-facing endpoints
 exception/       # shared exception types
 ```
 
-The `mosip.pms.batch.job.*` cron properties in `bootstrap.properties` drive the jobs under `notification/job` — expiry notifications for root/intermediate/partner certs, FTM chips, SBIs, API keys, MISP license keys, plus weekly summaries and past-notification cleanup.
+The `mosip.pms.batch.job.*` cron properties in `application.properties` drive the jobs under `notification/job` — expiry notifications for root/intermediate/partner certs, FTM chips, SBIs, API keys, MISP license keys, plus weekly summaries and past-notification cleanup.
 
 ---
 
@@ -48,7 +48,7 @@ java -Dspring.cloud.config.uri=<config-server-url> -Dspring.profiles.active=loca
   -jar target/partner-management-service-*.jar
 ```
 
-Local overrides: `src/main/resources/application-dev.properties`, `bootstrap.properties`. Do not commit real credentials into either.
+Local overrides: `src/main/resources/application-dev.properties`, `application.properties`. Do not commit real credentials into either.
 
 ---
 

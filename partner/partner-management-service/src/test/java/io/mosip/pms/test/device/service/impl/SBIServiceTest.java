@@ -1,5 +1,8 @@
 package io.mosip.pms.test.device.service.impl;
 
+import org.mockito.junit.MockitoRule;
+import org.mockito.junit.MockitoJUnit;
+import org.junit.Rule;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -100,6 +103,11 @@ import io.mosip.pms.test.PartnerManagementServiceTest;
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = { PartnerManagementServiceTest.class })
 public class SBIServiceTest {
+
+	// Boot 4 no longer initialises @Mock/@InjectMocks in Spring tests (MockitoTestExecutionListener was removed).
+	// A rule, because this class has two @Before methods and both need the mocks; silent = lenient stubbing.
+	@Rule
+	public MockitoRule mockitoRule = MockitoJUnit.rule().silent();
 	@Autowired
 	private ObjectMapper objectMapper;
 

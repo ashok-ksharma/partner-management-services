@@ -1,5 +1,6 @@
 package io.mosip.pms.policy.test.controller;
 
+import org.mockito.MockitoAnnotations;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -38,9 +39,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.TestPropertySource;
@@ -107,6 +108,8 @@ public class PolicyManagementControllerTest {
 
 	@Before
 	public void setUp() {
+		// Boot 4 no longer initialises @Mock/@InjectMocks in Spring tests (MockitoTestExecutionListener was removed)
+		MockitoAnnotations.openMocks(this);
 		//ReflectionTestUtils.setField(policyManagementService, "filterColumnValidator", filterColumnValidator);
 		Mockito.doNothing().when(audit).setAuditRequestDto(Mockito.any());
 		filterDto.setColumnName("name");

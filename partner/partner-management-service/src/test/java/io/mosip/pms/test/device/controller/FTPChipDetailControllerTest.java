@@ -1,5 +1,6 @@
 package io.mosip.pms.test.device.controller;
 
+import org.mockito.MockitoAnnotations;
 import static org.mockito.ArgumentMatchers.any;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -27,9 +28,9 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -62,7 +63,7 @@ import io.mosip.pms.device.util.AuditUtil;
 @AutoConfigureMockMvc
 @EnableWebMvc
 public class FTPChipDetailControllerTest {
-	@MockBean
+	@MockitoBean
 	private FTPChipDetailServiceImpl ftpChipDetailServiceImpl;
 	
 	@Mock
@@ -78,11 +79,13 @@ public class FTPChipDetailControllerTest {
 	@Qualifier("selfTokenRestTemplate")
 	private RestTemplate restTemplate;
     
-    @MockBean
+    @MockitoBean
 	AuditUtil auditUtil;
 	
 	 @Before
 	    public void setup() throws JsonParseException, JsonMappingException, JsonProcessingException, IOException {
+		// Boot 4 no longer initialises @Mock/@InjectMocks in Spring tests (MockitoTestExecutionListener was removed)
+		MockitoAnnotations.openMocks(this);
 		 IdDto response = new IdDto();
 		 String stringResponse = new String();
 		 PageResponseDto<FTPSearchResponseDto> searchResponse = new PageResponseDto<FTPSearchResponseDto>();

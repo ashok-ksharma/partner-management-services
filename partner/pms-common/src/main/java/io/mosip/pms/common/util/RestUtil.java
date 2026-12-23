@@ -371,7 +371,7 @@ public class RestUtil {
 			try {
 				HttpEntity<Object> httpEntity =new HttpEntity<Object> (requestType);
 				HttpHeaders httpHeader = httpEntity.getHeaders();
-				Iterator<String> iterator = httpHeader.keySet().iterator();
+				Iterator<String> iterator = httpHeader.headerNames().iterator();
 				while (iterator.hasNext()) {
 					String key = iterator.next();
 					if (!(headers.containsKey("Content-Type") && key.equals("Content-Type"))) {

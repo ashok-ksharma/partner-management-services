@@ -1,5 +1,6 @@
 package io.mosip.pms.test.misp.service.impl;
 
+import org.mockito.MockitoAnnotations;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -98,6 +99,8 @@ public class InfraProviderServiceImplTest {
 
 	@Before
 	public void setUp() {
+		// Boot 4 no longer initialises @Mock/@InjectMocks in Spring tests (MockitoTestExecutionListener was removed)
+		MockitoAnnotations.openMocks(this);
 		ReflectionTestUtils.setField(infraProviderServiceImpl, "partnerRepository", partnerRepository);
 		ReflectionTestUtils.setField(infraProviderServiceImpl, "mispLicenseRepository", mispLicenseRepository);
 		ReflectionTestUtils.setField(infraProviderServiceImpl, "mispLicenseV2Repository", mispLicenseV2Repository);

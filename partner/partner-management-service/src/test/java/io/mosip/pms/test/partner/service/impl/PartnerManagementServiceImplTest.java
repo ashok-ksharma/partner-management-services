@@ -43,9 +43,9 @@ import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.env.Environment;
 import org.springframework.data.domain.Page;
@@ -143,13 +143,13 @@ public class PartnerManagementServiceImplTest {
 	@Mock
 	PartnerRepository partnerRepository;
 
-	@MockBean
+	@MockitoBean
 	PartnerServiceRepository partnerServiceRepository;
 	
 	@Mock
 	PartnerPolicyRequestRepository partnerPolicyRequestRepository;
 
-	@MockBean
+	@MockitoBean
 	PolicyGroupRepository policyGroupRepository;
 
 	@Mock
@@ -195,13 +195,13 @@ public class PartnerManagementServiceImplTest {
 	@Qualifier("selfTokenRestTemplate")
 	private RestTemplate restTemplate;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil audit;
 	
-	@MockBean
+	@MockitoBean
 	private NotificatonService notificationService;
 	
-	@MockBean
+	@MockitoBean
 	private RestUtil restUtil;
 	
 	@Mock
@@ -216,7 +216,7 @@ public class PartnerManagementServiceImplTest {
 	@Mock
 	Environment environment;
 
-	@MockBean
+	@MockitoBean
 	KeyManagerHelper keyManagerHelper;
 
     @Value("${pmp.allowed.credential.types}")

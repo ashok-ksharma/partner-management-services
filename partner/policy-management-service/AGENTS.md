@@ -10,7 +10,7 @@
 
 - **Artifact**: `policy-management-service` (part of `io.mosip.pms:pms-parent` reactor, version `1.2.1-SNAPSHOT`)
 - **Main class**: `io.mosip.pms.policy.PmpPolicyApplication`
-- **Port**: `9107` — **context path**: `/v1/policymanager` (`bootstrap.properties`)
+- **Port**: `9107` — **context path**: `/v1/policymanager` (`application.properties`)
 - **Application name**: `partner-management` (shared with `partner-management-service` for config server lookup)
 
 Package layout under `io.mosip.pms.policy`:
@@ -44,7 +44,7 @@ java -Dspring.cloud.config.uri=<config-server-url> -Dspring.profiles.active=loca
   -jar target/policy-management-service-*.jar
 ```
 
-Local overrides: `src/main/resources/application-dev.properties`, `bootstrap.properties`. Do not commit real credentials into either.
+Local overrides: `src/main/resources/application-dev.properties`, `application.properties`. Do not commit real credentials into either.
 
 ---
 

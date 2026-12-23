@@ -33,7 +33,7 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.core.env.Environment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -75,16 +75,16 @@ public class PolicyServiceTest {
 	@Mock
 	private PartnerPolicyRepository partnerPolicyRepository;
 
-	@MockBean
+	@MockitoBean
 	private PartnerPolicyRequestRepository partnerPolicyRequestRepository;
 
-	@MockBean
+	@MockitoBean
 	private PolicySummaryRepository policySummaryRepository;
 
 	@Mock
 	private WebSubPublisher webSubPublisher;
 
-	@MockBean
+	@MockitoBean
 	private AuditUtil audit;
 
 	@Mock

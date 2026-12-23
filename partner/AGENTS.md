@@ -1,6 +1,6 @@
 # AGENTS.md — Maven Parent (`partner/`)
 
-> Multi-module Maven reactor for MOSIP Partner Management Services (JDK 21, Spring Boot 3.x, parent artifact `io.mosip.pms:pms-parent`).
+> Multi-module Maven reactor for MOSIP Partner Management Services (JDK 21, Spring Boot 4.x, parent artifact `io.mosip.pms:pms-parent`).
 > For **database, Helm, deploy, and performance-test** work, see the [repo root `AGENTS.md`](../AGENTS.md) and folder guides: [`db_scripts`](../db_scripts/AGENTS.md), [`db_upgrade_scripts`](../db_upgrade_scripts/AGENTS.md), [`helm`](../helm/AGENTS.md), [`deploy`](../deploy/AGENTS.md), [`performance-test`](../performance-test/AGENTS.md).
 
 ---
@@ -23,7 +23,7 @@
 | Partner management | `partner-management-service` | 9109 | `/v1/partnermanager` |
 | Policy management | `policy-management-service` | 9107 | `/v1/policymanager` |
 
-Both services share `spring.application.name=partner-management` and pull runtime config from the central [mosip-config](https://github.com/mosip/mosip-config) repo via Spring Cloud Config (`bootstrap.properties` per module). Neither library module (`pms-common`, `policy-validator`) is independently deployable — both are `packaging=jar` with no `Dockerfile` and no `@SpringBootApplication` class.
+Both services share `spring.application.name=partner-management` and pull runtime config from the central [mosip-config](https://github.com/mosip/mosip-config) repo via Spring Cloud Config (`spring.config.import=optional:configserver:${spring.cloud.config.uri}` in each module's `application.properties`). Neither library module (`pms-common`, `policy-validator`) is independently deployable — both are `packaging=jar` with no `Dockerfile` and no `@SpringBootApplication` class.
 
 ---
 

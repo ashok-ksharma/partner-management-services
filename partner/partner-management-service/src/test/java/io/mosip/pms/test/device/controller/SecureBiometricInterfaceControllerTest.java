@@ -32,9 +32,9 @@ import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -84,16 +84,16 @@ public class SecureBiometricInterfaceControllerTest {
 	@Qualifier("selfTokenRestTemplate")
 	private RestTemplate restTemplate;
     
-    @MockBean
+    @MockitoBean
 	AuditUtil auditUtil;
 	
-    @MockBean	
+    @MockitoBean	
    	private SecureBiometricInterfaceServiceImpl secureBiometricInterfaceService;
 
-	@MockBean
+	@MockitoBean
 	InputValidator inputValidator;
 
-	@MockBean
+	@MockitoBean
 	RequestValidator requestValidator;
     
     RequestWrapper<SecureBiometricInterfaceCreateDto> createRequest=null;

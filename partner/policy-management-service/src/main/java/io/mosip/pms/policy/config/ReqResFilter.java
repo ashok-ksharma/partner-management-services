@@ -54,7 +54,7 @@ public class ReqResFilter implements Filter {
 			return;
 		}
 
-		requestWrapper = new ContentCachingRequestWrapper(httpServletRequest);
+		requestWrapper = new ContentCachingRequestWrapper(httpServletRequest, 0); // 0 = no cache limit
 		responseWrapper = new ContentCachingResponseWrapper(httpServletResponse);
 
 		logger.info("ClientIP : " + myRequestWrapper.getRemoteHost() + " clientPort : " + request.getRemotePort()
