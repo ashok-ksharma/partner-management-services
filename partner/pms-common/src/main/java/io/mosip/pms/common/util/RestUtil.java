@@ -349,7 +349,7 @@ public class RestUtil {
 		HttpClientBuilder httpClientBuilder = HttpClients.custom()
 				.setConnectionManager(connectionManager);
 		requestFactory.setHttpClient(httpClientBuilder.build());
-		return new RestTemplate(requestFactory);
+		return PmsRestTemplateFactory.create(requestFactory);
 	}
 
 	/**

@@ -7,6 +7,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.client.RestTemplate;
 
+import io.mosip.pms.common.util.PmsRestTemplateFactory;
 import io.mosip.pms.partner.dto.AccessTokenResponse;
 import io.mosip.pms.partner.keycloak.service.MemoryCache;
 
@@ -18,7 +19,7 @@ public class AuthRestTemplateConfig {
 	@Primary
 	@Bean(name = "authRestTemplate")
 	public RestTemplate restTemplate() {
-		return new RestTemplate();
+		return PmsRestTemplateFactory.create();
 	}
 	
 	@Bean
